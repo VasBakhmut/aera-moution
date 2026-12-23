@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore four AÉRA serums in a scroll-driven butterfly animation. A personal project by VasDev.">
+<title>AÉRA — The Serum Collection</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:clamp(14px,1.32vw,23px) "Segoe UI",Arial,sans-serif;color:#470d24;background:#f5d4d5}
+main{height:100svh;min-height:450px;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 68% 65%,#ffffff88,transparent 55%),linear-gradient(155deg,#fff3 16%,#90463412 24%,transparent 33%,#fff4 38%,transparent 48%,#8944490d 61%,transparent 70%)}
+main:before{content:"";position:absolute;inset:65% 0 -10%;background:radial-gradient(ellipse at 70% 50%,#fffc,transparent 45%),linear-gradient(173deg,transparent 27%,#fff6 31%,transparent 36%);filter:blur(10px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:4%;right:4%;z-index:4}
+header{top:3%}footer{bottom:4%}
+.logo{font:clamp(30px,3.1vw,64px)/1 'Times New Roman',serif;letter-spacing:.09em}
+button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:8px;touch-action:manipulation}
+button:hover{opacity:.72}
+nav,.controls,.progress{display:flex;align-items:center;gap:1vw}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:2vw}
+#copy{position:absolute;left:6%;top:50%;transform:translateY(-50%);z-index:2}
+small{font-size:.85em;letter-spacing:.34em;text-transform:uppercase}
+h1{font:normal min(11vw,19vh)/.83 'Times New Roman',serif;letter-spacing:-.075em;margin:.22em 0}
+i{display:block;font-weight:400;letter-spacing:-.064em}
+p{margin:1.45em 0 1.8em;font-size:1.12em}
+#buy{background:#500d28;color:#fff6ee;min-width:16em;padding:.8em 1.6em;letter-spacing:.035em}
+.controls button{width:clamp(42px,3.6vw,72px);aspect-ratio:1;border:1px solid;border-radius:50%;display:grid;place-items:center}
+svg{width:1.35em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.25}
+.progress{font-size:.9em;font-variant-numeric:tabular-nums}
+.track{height:1px;width:11vw;background:#470d2466;display:flex;align-items:center}
+#bar{height:3px;background:currentColor;width:25%;transition:width .6s}
+.bottle,#insect,#shade{position:absolute;pointer-events:none;will-change:transform;top:0;left:0}
+.bottle img{width:100%;display:block;position:relative}
+.bottle:before,#shade{content:"";background:radial-gradient(ellipse,#60102555,transparent 68%);width:190%;height:15%;position:absolute;bottom:-2%;right:14%;transform:rotate(6deg);transform-origin:right}
+.bottle:after{content:"";position:absolute;bottom:2%;height:4%;width:74%;left:13%;background:radial-gradient(ellipse,#6a2c3866,transparent 70%);z-index:-1}
+#shade{transform-origin:center;z-index:1}
+#insect{z-index:3}
+dialog{background:#fff7f1;color:inherit;width:min(90%,460px);padding:30px;border:none;box-shadow:0 20px 120px #50203030}
+dialog::backdrop{background:#34001933;backdrop-filter:blur(6px)}
+dialog button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid #470d2433}
+dialog button:first-child{float:right;width:auto;border:0;padding:0 6px;font-size:24px}
+h2{font:36px Georgia;margin:0 0 22px}
+@media(max-aspect-ratio:1/1){
+nav{display:none}#copy{top:65%;transform:none;left:0;width:100%;text-align:center}
+h1{font-size:min(11.3vw,7.8svh);margin:.26em 0}i{display:inline}
+small{font-size:10px}p{margin:.8em 0 1em;font-size:14px}
+footer{bottom:2.4%}.controls,.progress{gap:10px}.track{width:18vw}
+#buy{padding:.65em 1em}main{min-height:690px}
+}
+
+body{height:400svh}
+body:has(dialog[open]){overflow:hidden}
+main{position:sticky;top:0;height:100dvh;min-height:0}
+#cue{position:absolute;left:50%;transform:translateX(-50%);font-size:.78em;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+#bar{transition:none}
+.controls button:disabled{opacity:.35;cursor:default}
+@media(max-width:650px){#cue{font-size:10px;letter-spacing:.08em;left:43%;padding:0}.track{width:9vw}.controls{gap:5px}.controls button{width:35px}.progress{gap:5px}}
+@media(max-width:420px){#cue{left:41%;font-size:0}#cue:after{content:"Scroll ↕";font-size:11px}} @media(max-height:740px) and (max-aspect-ratio:1/1){#copy{top:61%}#buy{padding:.5em}p{margin:.55em 0}}
+@media(max-height:470px){header{top:1%}footer{bottom:1%}p{margin:.6em 0}#buy{padding:.5em}h1{font-size:15vh}}
+
+.credit{position:absolute;left:50%;top:calc(50% + 10px);transform:translateX(-50%);font-size:clamp(12px,.86vw,16px);white-space:nowrap}
+.credit a{color:inherit;font-weight:600;text-underline-offset:3px}
+#cue{transform:translate(-50%,-10px)}
+@media(max-width:650px){
+ footer{bottom:32px}
+ .credit{top:calc(100% + 7px)}
+ #cue{transform:translateX(-50%)}
+}
+@media(max-height:640px) and (max-aspect-ratio:1/1){
+ #copy{top:59%}small{display:none}h1{font-size:6.6svh}
+}
+@media(max-height:470px) and (min-width:651px){footer{bottom:12px}}
+</style>
+<main>
+<header><div class="logo">AÉRA</div><nav><button id="shop">Shop</button><button id="story">Our Story</button><button id="ritual">Rituals</button></nav>
+<button id="bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3zM9 8V5a3 3 0 0 1 6 0v3"/></svg> Bag (<span id="count">0</span>)</button></header>
+<div id="copy"><small>The Serum Collection</small><h1></h1><p></p><button id="buy">Add to bag　—　$68</button></div>
+<div id="shade"></div><canvas id="insect" aria-label="Butterfly changing colour between serums"></canvas>
+<footer><div class="progress"><span id="num">01</span><div class="track"><div id="bar"></div></div>04</div>
+<button id="cue">Scroll to explore ↓</button><div class="controls"><button id="pause" aria-label="Pause animation">Ⅱ</button>
+<button id="prev" aria-label="Previous serum"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7M3 12l7 7"/></svg></button>
+<button id="next" aria-label="Next serum"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button></div>
+<div class="credit">A personal project by <a href="https://www.vasdev.au/" target="_blank" rel="noopener noreferrer">VasDev</a></div>
+</footer>
+</main>
+<dialog><button aria-label="Close" onclick="this.parentNode.close()">×</button><h2></h2><section></section></dialog>
+<script src="aera/texture.js"></script>
+<script src="aera/wings.js"></script>
+<script src="aera/scene.js"></script>
+</html>
+

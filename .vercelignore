@@ -1,0 +1,11 @@
+.vercel/
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
+*.zip
+/aera-preview.mp4
+/chameleon-tea-switcher.html
+/aera/prompts.txt
+/aera/butterfly.png
+README.md
